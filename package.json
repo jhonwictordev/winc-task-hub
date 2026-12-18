@@ -16,13 +16,17 @@
     "appId": "com.winc.taskhub",
     "productName": "WINC TASK HUB",
     "copyright": "Copyright © 2026 Agência Winc",
-    "npmRebuild": false,
-    "files": [
-      "dist/**/*",
-      "electron/**/*",
-      "resources/**/*",
-      "package.json"
-    ],
+    "nativeModules": {
+      "npmRebuild": true
+    },
+    "fileOptions": {
+      "files": [
+        "dist/**/*",
+        "electron/**/*",
+        "resources/**/*",
+        "package.json"
+      ]
+    },
     "directories": {
       "output": "release"
     },
@@ -71,10 +75,17 @@
     "concurrently": "^10.0.6",
     "cross-env": "^10.1.0",
     "electron": "^45.1.0",
-    "electron-builder": "^26.18.0",
+    "electron-builder": "27.0.0-alpha.17",
     "postcss": "^8.5.32",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
-    "vite": "^8.3.5"
+    "vite": "^8.4.4"
+  },
+  "overrides": {
+    "semver": "^7.8.6",
+    "cross-spawn": "^7.1.1",
+    "@electron/rebuild": {
+      "node-gyp": "^13.2.0"
+    }
   }
 }
